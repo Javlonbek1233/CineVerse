@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["uid", "email"]
+    },
+    "Universe": {
+      "title": "Universe",
+      "description": "A cinematic movie universe",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "backgroundUrl": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Movie": {
+      "title": "Movie",
+      "description": "A movie within a universe",
+      "type": "object",
+      "properties": {
+        "universeId": { "type": "string" },
+        "tmdbId": { "type": "string" },
+        "title": { "type": "string" },
+        "overview": { "type": "string" },
+        "posterPath": { "type": "string" },
+        "releaseDate": { "type": "string" },
+        "timelineEra": { "type": "string" }
+      },
+      "required": ["universeId", "title"]
+    },
+    "Theory": {
+      "title": "Theory",
+      "description": "A fan theory about a movie or universe",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "universeId": { "type": "string" },
+        "movieId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "upvotes": { "type": "number" },
+        "status": { "type": "string", "enum": ["trending", "verified", "new"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "content"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profiles" },
+    "/universes/{universeId}": { "schema": "Universe", "description": "Cinematic universes" },
+    "/universes/{universeId}/movies/{movieId}": { "schema": "Movie", "description": "Movies in a universe" },
+    "/theories/{theoryId}": { "schema": "Theory", "description": "Fan theories" }
+  }
+}

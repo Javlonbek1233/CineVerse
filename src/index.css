@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cine-red: #E50914;
+  --color-cine-black: #050505;
+  --color-cine-dark: #0A0A0A;
+}
+
+@layer base {
+  body {
+    @apply bg-cine-black text-[#F5F5F5] font-sans antialiased select-none;
+    margin: 0;
+    height: 100%;
+    overflow-x: hidden;
+  }
+}
+
+.editorial-heading {
+  @apply font-serif font-black leading-[0.85] tracking-tighter italic;
+}
+
+.cine-btn-primary {
+  @apply px-8 py-3 bg-white text-black font-bold uppercase text-xs tracking-widest transition-all hover:bg-[#E50914] hover:text-white active:scale-95;
+}
+
+.cine-btn-outline {
+  @apply px-8 py-3 border border-white/30 hover:bg-white/10 font-bold uppercase text-xs tracking-widest transition-all active:scale-95;
+}
+
+.cine-label {
+  @apply px-2 py-0.5 bg-[#E50914] text-[10px] font-bold uppercase tracking-widest inline-block;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
